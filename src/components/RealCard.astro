@@ -1,0 +1,20 @@
+---
+import type { Realisation } from '../data/realisations';
+import { asset, localizePath, tf } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { r: Realisation; lang: Lang; d?: number }
+const { r, lang, d = 0 } = Astro.props;
+---
+<a href={localizePath(`/projets/${r.slug}`, lang)} class="real rv" style={`--d:${d}s`}>
+  <div class="real-media">
+    <img src={asset(r.image)} alt={`${r.title}, ${lang === 'fr' ? 'capture du site' : 'website capture'}`} loading="lazy" decoding="async" width="1272" height="716" />
+    {r.mobileImage && <div class="real-phone"><img src={asset(r.mobileImage)} alt="" loading="lazy" decoding="async" width="390" height="844" /></div>}
+    {r.live && <span class="real-live">{lang === 'fr' ? 'Vue intégrée' : 'Live view'}</span>}
+  </div>
+  <div class="real-body">
+    <small>{tf(r.category, lang)}</small>
+    <h3>{r.title}</h3>
+    <p>{tf(r.summary, lang)}</p>
+    {r.award && <span class="real-award">★ {tf(r.award, lang)}</span>}
+  </div>
+</a>

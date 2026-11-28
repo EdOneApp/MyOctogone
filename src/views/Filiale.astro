@@ -1,0 +1,116 @@
+---
+import SceneMount from '../components/three/SceneMount.tsx';
+import RealCard from '../components/RealCard.astro';
+import { subsidiaries } from '../data/subsidiaries';
+import type { Subsidiary } from '../data/types';
+import { universe } from '../data/universe';
+import { projectsBySubsidiary } from '../data/projects';
+import { realisations } from '../data/realisations';
+import { techServices, offers, supportPillars } from '../data/tech';
+import { asset, localizePath, tf } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { s: Subsidiary; lang: Lang }
+const { s, lang } = Astro.props;
+const fr = lang === 'fr';
+const L = (p: string) => localizePath(p, lang);
+const u = universe[s.slug];
+const tech = s.slug === 'technologies';
+const idx = subsidiaries.findIndex((x) => x.slug === s.slug);
+const prev = subsidiaries[(idx + 7) % 8], next = subsidiaries[(idx + 1) % 8];
+const cases = projectsBySubsidiary(s.slug);
+const images = tech ? realisations.slice(0, 14).map((r) => asset(r.image)) : undefined;
+const feat = realisations.filter((r) => r.featured);
+const wa = `https://wa.me/2250748733365?text=${encodeURIComponent(fr ? `Bonjour Octogone, je vous contacte au sujet de ${s.name}.` : `Hello Octogone, I am reaching out about ${s.name}.`)}`;
+---
+<section class="hero" aria-label={s.name}>
+  <div class="hero-canvas shift"><SceneMount client:only="react" scene={s.slug as never} accent={u.accent} images={images} /></div>
+  <span class="hero-word" aria-hidden="true">{tf(u.word, lang)}</span>
+  <div class="hero-fade"></div>
+  <div class="wrap hero-body">
+    <nav class="crumbs" aria-label={fr ? 'Fil d’Ariane' : 'Breadcrumb'}><a href={L('/')}>Octogone</a><span>/</span><a href={`${L('/')}#filiales`}>{fr ? 'Filiales' : 'Subsidiaries'}</a><span>/</span><span aria-current="page">{tf(s.sector, lang)}</span></nav>
+    <p class="hero-sub-name"><span>{u.n}</span>{s.name}</p>
+    <h1 class="h-display" style="font-size:clamp(2.5rem,7vw,7rem);max-width:16ch">{tf(u.headline, lang)}</h1>
+    <div class="hero-meta">
+      <p class="lead">{tf(s.tagline, lang)}</p>
+      <div class="hero-actions">
+        <a href={tech ? '#realisations' : '#savoir-faire'} class="btn acc">{tech ? (fr ? 'Voir les réalisations' : 'See the work') : (fr ? 'Découvrir' : 'Discover')}<i>↓</i></a>
+        <a href={`${L('/devis')}?filiale=${s.slug}`} class="btn ghost">{fr ? 'Demander un devis' : 'Get a quote'}<i>↗</i></a>
+      </div>
+    </div>
+    <div class="hero-meta"><span class="scroll-hint"><i></i>{fr ? 'Défiler' : 'Scroll'}</span><span class="caption-3d">{tf(u.sceneCaption, lang)}</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap sub-intro">
+    <div><span class="eyebrow">{fr ? 'La filiale' : 'The subsidiary'}</span><div style="margin-top:1.4rem">{s.intro.map((p) => <p class="rv">{tf(p, lang)}</p>)}</div></div>
+    <p class="manifesto" data-words>{tf(u.manifesto, lang)}</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-label={fr ? 'Chiffres clés' : 'Key figures'}>
+  <div class="wrap">
+    <div class="figures">{s.figures.map((f, i) => <div class="figure rv" style={`--d:${i * 0.08}s`}><b>{f.value}</b><span>{tf(f.label, lang)}</span></div>)}</div>
+    {!tech && <p class="note">{fr ? 'Chiffres de présentation, à confirmer par la filiale.' : 'Presentation figures, to be confirmed by the subsidiary.'}</p>}
+  </div>
+</section>
+
+{tech ? (
+  <>
+    <section class="section" id="services" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head split"><div><span class="eyebrow">Services</span><h2 class="h-xl rv" style="margin-top:1rem">{fr ? <>Ce que nous<br /><b>fabriquons.</b></> : <>What we<br /><b>build.</b></>}</h2></div><p class="lead rv">{fr ? 'Du site vitrine à la plateforme métier, de l’identité visuelle à l’hébergement : une seule équipe pour tout le cycle.' : 'From showcase site to business platform, from brand identity to hosting: one team for the whole cycle.'}</p></div>
+        <div class="caps c4">{techServices.map((x) => <div class="cap rv"><span class="n">{x.n}</span><h3>{tf(x.title, lang)}<em>{tf(x.em, lang)}</em></h3><p>{tf(x.text, lang)}</p><div class="tags">{x.tags.map((t) => <span class="chip">{t}</span>)}</div><a class="link" style="margin-top:1.2rem;font-size:.85rem" href={`${L('/devis')}?type=${['site','mobile','webapp','data'].includes(x.id) ? x.id : x.id === 'system' ? 'webapp' : x.id === 'cloud' ? 'support' : 'image'}`}>{fr ? 'Demander un devis' : 'Get a quote'} ↗</a></div>)}</div>
+      </div>
+    </section>
+    <section class="section" id="realisations" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head split"><div><span class="eyebrow">{fr ? 'Réalisations' : 'Work'}</span><h2 class="h-xl rv" style="margin-top:1rem">{fr ? <>Ouvrez-les,<br /><b>ils sont en ligne.</b></> : <>Open them,<br /><b>they’re live.</b></>}</h2></div><div class="rv" style="display:grid;gap:1.2rem"><p class="lead">{fr ? `Une sélection parmi nos ${realisations.length} réalisations. Chaque fiche affiche le site en direct, en format ordinateur, tablette ou mobile.` : `A selection of our ${realisations.length} projects. Each page shows the live site in desktop, tablet or mobile format.`}</p><div><a class="btn acc" href={L('/realisations')}>{fr ? `Les ${realisations.length} réalisations` : `All ${realisations.length} projects`}<i>↗</i></a></div></div></div>
+        <div class="reals">{feat.map((r, i) => <RealCard r={r} lang={lang} d={(i % 3) * 0.08} />)}</div>
+      </div>
+    </section>
+  </>
+) : null}
+
+<section class="section" id="savoir-faire" style={tech ? '' : 'padding-top:0'}>
+  <div class="wrap">
+    <div class="section-head split"><div><span class="eyebrow">{tech ? (fr ? 'Expertises' : 'Expertise') : (fr ? 'Savoir-faire' : 'Capabilities')}</span><h2 class="h-xl rv" style="margin-top:1rem">{fr ? <>Ce que nous<br /><b>maîtrisons.</b></> : <>What we<br /><b>master.</b></>}</h2></div><p class="lead rv">{tf(s.tagline, lang)}</p></div>
+    <div class:list={['caps', s.capabilities.length % 3 === 0 && 'c3']}>{s.capabilities.map((c, i) => <div class="cap rv" style={`--d:${(i % 3) * 0.06}s`}><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{tf(c.title, lang)}</h3><p>{tf(c.description, lang)}</p></div>)}</div>
+  </div>
+</section>
+
+<section class="section" id="accompagnement" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">{tech ? (fr ? 'Accompagnement' : 'Support') : (fr ? 'Méthode' : 'Method')}</span><h2 class="h-lg rv">{tech ? (fr ? 'Du premier appel à la mise en ligne, puis au-delà.' : 'From the first call to launch, and beyond.') : (fr ? 'Comment nous travaillons.' : 'How we work.')}</h2></div>
+    <div class="process">{u.process.map((p, i) => <div class="step" style={`--d:${i * 0.15}s`}><span class="n">0{i + 1}</span><h3>{tf(p.title, lang)}</h3><p>{tf(p.text, lang)}</p></div>)}</div>
+    {tech && (
+      <>
+        <div class="offers" style="margin-top:3.5rem">{offers.map((o) => <div class:list={['panel offer rv', o.highlight && 'hl']}><span class="eyebrow">{o.highlight ? (fr ? 'Le plus demandé' : 'Most requested') : (fr ? 'Formule' : 'Package')}</span><h3>{tf(o.name, lang)}</h3><p>{tf(o.pitch, lang)}</p><ul>{o.includes.map((x) => <li>{tf(x, lang)}</li>)}</ul><a class="btn sm" style="justify-self:start;margin-top:.6rem" href={`${L('/devis')}?filiale=technologies`}>{fr ? 'Obtenir un devis' : 'Get a quote'}<i>↗</i></a></div>)}</div>
+        <div class="pillars">{supportPillars.map((p) => <div class="pillar"><h3>{tf(p.title, lang)}</h3><p>{tf(p.text, lang)}</p></div>)}</div>
+      </>
+    )}
+  </div>
+</section>
+
+{!tech && cases.length > 0 && (
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head split"><div><span class="eyebrow">{fr ? 'Références types' : 'Typical engagements'}</span><h2 class="h-lg rv" style="margin-top:1rem">{fr ? 'Le genre de projets que nous menons.' : 'The kind of projects we run.'}</h2></div><p class="lead rv">{fr ? 'Exemples illustratifs du périmètre de la filiale, en attente de validation des références clients.' : 'Illustrative examples of the subsidiary’s scope, pending validation of client references.'}</p></div>
+      <div class="cases">{cases.map((c, i) => <a href={L(`/projets/${c.slug}`)} class="case rv" style={`--d:${(i % 2) * 0.08}s`}><div class="top"><small>{tf(c.category, lang)}</small><span class="badge-demo">{fr ? 'Exemple illustratif' : 'Illustrative'}</span></div><h3>{c.title}</h3><p>{tf(c.summary, lang)}</p><div class="tags" style="display:flex;gap:.4rem;flex-wrap:wrap">{c.stack.slice(0, 4).map((t) => <span class="chip">{t}</span>)}</div></a>)}</div>
+    </div>
+  </section>
+)}
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band rv">
+      <div><span class="eyebrow">{s.name}</span><h2 class="h-xl" style="margin-top:1rem">{tech ? (fr ? <>Votre projet,<br /><b>notre prochaine réalisation.</b></> : <>Your project,<br /><b>our next launch.</b></>) : (fr ? <>Un besoin en<br /><b>{tf(s.sector, lang).toLowerCase()} ?</b></> : <>Need help with<br /><b>{tf(s.sector, lang).toLowerCase()}?</b></>)}</h2></div>
+      <div class="actions"><a href={`${L('/devis')}?filiale=${s.slug}`} class="btn acc">{fr ? 'Demander un devis' : 'Get a quote'}<i>↗</i></a><a href={wa} class="btn ghost" target="_blank" rel="noopener noreferrer">WhatsApp<i>↗</i></a></div>
+    </div>
+  </div>
+</section>
+
+<nav class="sub-nav" aria-label={fr ? 'Autres filiales' : 'Other subsidiaries'}>
+  <a href={L(`/filiales/${prev.slug}`)} style={`--sub:${universe[prev.slug].accent}`}><small>← {universe[prev.slug].n}</small><strong>{tf(prev.sector, lang)}</strong></a>
+  <a href={L(`/filiales/${next.slug}`)} style={`--sub:${universe[next.slug].accent}`}><small>{universe[next.slug].n} →</small><strong>{tf(next.sector, lang)}</strong></a>
+</nav>

@@ -1,0 +1,13 @@
+---
+import QuoteWizard from '../components/react/QuoteWizard.tsx';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+---
+<section class="wrap page-hero">
+  <span class="eyebrow">{fr ? 'Demande de devis' : 'Quote request'}</span>
+  <h1 class="h-display" style="font-size:clamp(2.6rem,7vw,6.6rem)">{fr ? <>Un devis clair,<br /><b>en 2 minutes.</b></> : <>A clear quote,<br /><b>in 2 minutes.</b></>}</h1>
+  <p class="lead">{fr ? 'Répondez à quelques questions, relisez votre demande puis envoyez-la sur WhatsApp. Gratuit, sans engagement, réponse sous 48 h ouvrées.' : 'Answer a few questions, review your request, then send it on WhatsApp. Free, no obligation, reply within 48 business hours.'}</p>
+</section>
+<section class="section" style="padding-top:0"><div class="wrap"><QuoteWizard client:load lang={lang} /></div></section>

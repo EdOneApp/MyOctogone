@@ -1,0 +1,19 @@
+---
+import RealExplorer from '../components/react/RealExplorer.tsx';
+import { realisations } from '../data/realisations';
+import { localizePath, asset } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const base = asset('');
+---
+<section class="wrap page-hero" style="--accent:#6C8CFF">
+  <nav class="crumbs"><a href={localizePath('/', lang)}>Octogone</a><span>/</span><a href={localizePath('/filiales/technologies', lang)}>Technologies</a><span>/</span><span>{fr ? 'Réalisations' : 'Work'}</span></nav>
+  <h1 class="h-display" style="font-size:clamp(2.6rem,7.5vw,7.4rem)">{fr ? <><span data-count={realisations.length}>{realisations.length}</span> réalisations,<br /><b>toutes en ligne.</b></> : <><span data-count={realisations.length}>{realisations.length}</span> projects,<br /><b>all live.</b></>}</h1>
+  <p class="lead">{fr ? 'Sites immersifs en 3D, boutiques, applications, plateformes métier et produits fintech conçus par Octogone Technologies. Ouvrez une fiche pour explorer le site en direct, au format ordinateur, tablette ou mobile.' : 'Immersive 3D sites, stores, apps, business platforms and fintech products by Octogone Technologies. Open a page to explore the live site in desktop, tablet or mobile format.'}</p>
+</section>
+<section class="section" style="padding-top:0;--accent:#6C8CFF">
+  <div class="wrap"><RealExplorer client:load items={realisations} lang={lang} base={base} /></div>
+</section>
+<section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band rv" style="--accent:#6C8CFF"><div><span class="eyebrow">{fr ? 'Votre tour' : 'Your turn'}</span><h2 class="h-xl" style="margin-top:1rem">{fr ? <>La prochaine,<br /><b>c’est la vôtre.</b></> : <>The next one<br /><b>is yours.</b></>}</h2></div><div class="actions"><a href={`${localizePath('/devis', lang)}?filiale=technologies`} class="btn">{fr ? 'Demander un devis' : 'Get a quote'}<i>↗</i></a><a href={`${localizePath('/filiales/technologies', lang)}#services`} class="btn ghost">Services<i>↗</i></a></div></div></div></section>

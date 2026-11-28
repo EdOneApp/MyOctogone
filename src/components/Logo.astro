@@ -1,0 +1,14 @@
+---
+/** Monogramme Octogone redessiné en vecteur à partir de logo.jpeg (deux anneaux, point ambre). */
+interface Props { class?: string; title?: string }
+const { class: cls, title = 'Octogone' } = Astro.props;
+---
+<svg class={cls} viewBox="296 240 690 382" role="img" aria-label={title} xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke-width="61">
+    <path d="M332.5 430 A152.5 152.5 0 0 0 485 582.5" stroke="#F5F2EA" />
+    <path d="M485 277.5 A152.5 152.5 0 0 1 637.5 430" stroke="#F5F2EA" />
+    <path d="M793 277.5 A152.5 152.5 0 0 0 640.5 430" stroke="#F5F2EA" />
+    <path d="M640.5 430 A152.5 152.5 0 1 0 945.5 430" stroke="#FBB040" />
+  </g>
+  <circle cx="487" cy="435" r="44" fill="#FBB040" />
+</svg>

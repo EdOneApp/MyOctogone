@@ -1,12 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import HomeContent from '../../sections/HomeContent.astro';
+import Home from '../../views/Home.astro';
 import { useTranslations } from '../../i18n/utils';
-
-const lang = 'en' as const;
-const t = useTranslations(lang);
+const t = useTranslations('en');
 ---
-
-<BaseLayout title={t('meta.home.title')} description={t('meta.home.desc')}>
-  <HomeContent lang={lang} />
-</BaseLayout>
+<BaseLayout title={t('meta.home.title')} description={t('meta.home.desc')}><Home lang='en' /></BaseLayout>

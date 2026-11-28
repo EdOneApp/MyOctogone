@@ -1,0 +1,9 @@
+---
+interface Props { class?: string; n?: string }
+const { class: cls, n } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M21 4h22l17 17v22L43 60H21L4 43V21L21 4Z" stroke="currentColor" stroke-width="1.5" />
+  <path d="M25 14h14l11 11v14L39 50H25L14 39V25l11-11Z" stroke="currentColor" stroke-opacity=".35" />
+  {n && <text x="32" y="37" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">{n}</text>}
+</svg>

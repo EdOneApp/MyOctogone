@@ -1,0 +1,57 @@
+---
+import OctIcon from '../components/OctIcon.astro';
+import Logo from '../components/Logo.astro';
+import { subsidiaries } from '../data/subsidiaries';
+import { universe } from '../data/universe';
+import { groupStats } from '../data/stats';
+import { asset, localizePath, tf, useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const t = useTranslations(lang);
+const L = (p: string) => localizePath(p, lang);
+const values = fr
+  ? [['Exécution', 'Nous sommes jugés sur ce que nous livrons, pas sur ce que nous promettons.'], ['Ancrage local', 'Nos solutions sont pensées pour le contexte ivoirien et ouest-africain.'], ['Exigence', 'Un niveau de qualité international, sur chaque projet, quelle que soit sa taille.'], ['Transmission', 'Nous formons les talents dont nos filiales et le marché ont besoin.']]
+  : [['Execution', 'We are judged on what we deliver, not on what we promise.'], ['Local roots', 'Our solutions are designed for the Ivorian and West African context.'], ['Rigour', 'International quality standards on every project, whatever its size.'], ['Transmission', 'We train the talent our subsidiaries and the market need.']];
+const awards = [
+  { img: 'assets/moov-stratup-challenge-2025-first-price.jpeg', fr: '1er Prix, Moov Africa CI StartUp Challenge 2025 (Edone)', en: '1st Prize, Moov Africa CI StartUp Challenge 2025 (Edone)' },
+  { img: 'assets/moov-startupchallenge-2025-first-pirce-new.jpeg', fr: 'Lauréat Moov Africa CI StartUp Challenge 2025', en: 'Moov Africa CI StartUp Challenge 2025 winner' },
+  { img: 'assets/proj_trace-agri-chain.jpg', fr: 'Finaliste, MASS / ICESCO 2025 (traçabilité agricole)', en: 'Finalist, MASS / ICESCO 2025 (agri traceability)' },
+];
+---
+<section class="wrap page-hero">
+  <span class="eyebrow">{fr ? 'Le groupe' : 'The group'}</span>
+  <h1 class="h-display" style="font-size:clamp(2.6rem,7vw,7rem)">{fr ? <>La Boîte<br /><b>à Génies.</b></> : <>The Box<br /><b>of Geniuses.</b></>}</h1>
+  <p class="lead">{t('about.intro')}</p>
+</section>
+<section class="stats">{groupStats.map((s) => <div class="stat rv"><b><span data-count={s.value}>{s.value}</span><em>{s.suffix ?? ''}</em></b><span>{tf(s.label, lang)}</span></div>)}</section>
+<section class="section">
+  <div class="wrap split-2">
+    <div class="rv" style="display:grid;place-items:center;padding:3rem;border-radius:var(--radius);border:1px solid var(--line);background:radial-gradient(70% 70% at 50% 40%,rgba(251,176,64,.14),transparent)"><Logo class="about-logo" /></div>
+    <div style="display:grid;gap:2rem">
+      <div class="rv"><span class="eyebrow">{t('about.mission.title')}</span><p class="h-md" style="margin-top:1rem;font-weight:300">{t('about.mission.body')}</p></div>
+      <div class="rv"><span class="eyebrow">{t('about.vision.title')}</span><p class="h-md" style="margin-top:1rem;font-weight:300">{t('about.vision.body')}</p></div>
+      <p class="lead rv">{fr ? 'Le monogramme réunit deux anneaux et un point : les filiales qui s’imbriquent, et l’idée qui les met en mouvement.' : 'The monogram joins two rings and a dot: subsidiaries that interlock, and the idea that sets them in motion.'}</p>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">{t('about.values.title')}</span><h2 class="h-lg rv">{fr ? 'Quatre principes, huit métiers.' : 'Four principles, eight trades.'}</h2></div>
+    <div class="values">{values.map(([v, d], i) => <div class="panel figure rv" style={`--d:${i * 0.08}s`}><b style="font-size:1.6rem">{v}</b><span>{d}</span></div>)}</div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">{fr ? 'Organisation' : 'Organisation'}</span><h2 class="h-lg rv">{fr ? 'Huit filiales, une holding.' : 'Eight subsidiaries, one holding.'}</h2></div>
+    <div class="subs-grid">{subsidiaries.map((s) => <a href={L(`/filiales/${s.slug}`)} class="sub-card rv" style={`--sub:${universe[s.slug].accent};min-height:15rem`}><div><OctIcon class="oct" n={universe[s.slug].n} /><h3 style="margin-top:1rem;font-size:1.2rem">{s.name}</h3></div><span class="go">{tf(s.sector, lang)}<i>↗</i></span></a>)}</div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">{fr ? 'Distinctions' : 'Awards'}</span><h2 class="h-lg rv">{fr ? 'Reconnus par l’écosystème.' : 'Recognised by the ecosystem.'}</h2></div>
+    <div class="reals">{awards.map((a) => <figure class="real rv" style="margin:0"><div class="real-media"><img src={asset(a.img)} alt={fr ? a.fr : a.en} loading="lazy" /></div><figcaption class="real-body"><h3 style="font-size:1.05rem">{fr ? a.fr : a.en}</h3></figcaption></figure>)}</div>
+  </div>
+</section>
+<section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band rv"><div><span class="eyebrow">Octogone</span><h2 class="h-xl" style="margin-top:1rem">{fr ? <>Construisons<br /><b>ensemble.</b></> : <>Let’s build<br /><b>together.</b></>}</h2></div><div class="actions"><a href={L('/contact')} class="btn">{fr ? 'Nous contacter' : 'Contact us'}<i>↗</i></a><a href={L('/devis')} class="btn ghost">{fr ? 'Demander un devis' : 'Get a quote'}<i>↗</i></a></div></div></div></section>

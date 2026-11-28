@@ -1,0 +1,6 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Realisations from '../views/Realisations.astro';
+import { realisations } from '../data/realisations';
+---
+<BaseLayout accent="#6C8CFF" title="Réalisations du pôle tech | Octogone" description={`${realisations.length} sites, applications et plateformes conçus par Octogone Technologies, à explorer en direct : expériences 3D, e-commerce, ERP, fintech.`}><Realisations lang='fr' /></BaseLayout>

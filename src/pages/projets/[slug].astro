@@ -1,24 +1,18 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectContent from '../../sections/project/ProjectContent.astro';
-import { projects } from '../../data/projects';
+import Projet from '../../views/Projet.astro';
+import { realisations } from '../../data/realisations';
+import { sectorProjects } from '../../data/projects';
+import { universe } from '../../data/universe';
 import { tf } from '../../i18n/utils';
-
-export const getStaticPaths = (() => {
-  return projects.map((p) => ({
-    params: { slug: p.slug },
-    props: { project: p },
-  }));
-}) satisfies GetStaticPaths;
-
-const { project } = Astro.props;
+export const getStaticPaths = (() => [
+  ...realisations.map((r) => ({ params: { slug: r.slug }, props: { real: r, draft: undefined } })),
+  ...sectorProjects.map((p) => ({ params: { slug: p.slug }, props: { real: undefined, draft: p } })),
+]) satisfies GetStaticPaths;
+const { real, draft } = Astro.props;
 const lang = 'fr' as const;
-
-const title = `${project.title}, ${tf(project.category, lang)} | Octogone`;
-const description = tf(project.summary, lang);
+const title = real ? `${real.title}, ${tf(real.category, lang)} | Octogone` : `${draft!.title}, ${tf(draft!.category, lang)} | Octogone`;
+const description = real ? tf(real.summary, lang) : tf(draft!.summary, lang);
 ---
-
-<BaseLayout title={title} description={description} image={project.image} noindex={project.status !== 'verified'}>
-  <ProjectContent project={project} lang={lang} />
-</BaseLayout>
+<BaseLayout accent={real ? '#6C8CFF' : universe[draft!.subsidiarySlug].accent} title={title} description={description} image={real ? real.image : draft!.image} noindex={!real}><Projet real={real} draft={draft} lang={lang} /></BaseLayout>

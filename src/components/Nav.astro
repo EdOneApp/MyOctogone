@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+import { getLangFromUrl, localizePath, tf } from '../i18n/utils';
+import { getNav, getLangSwitch } from '../i18n/nav';
+import { subsidiaries } from '../data/subsidiaries';
+import { universe } from '../data/universe';
+const lang = getLangFromUrl(Astro.url);
+const fr = lang === 'fr';
+const nav = getNav(lang);
+const sw = getLangSwitch(lang, Astro.url.pathname);
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href={localizePath('/', lang)} class="brand" aria-label={fr ? 'Octogone, accueil' : 'Octogone, home'}>
+      <Logo />
+      <span class="brand-word">OCTO<b>GONE</b></span>
+    </a>
+    <nav class="nav-links" aria-label={fr ? 'Navigation principale' : 'Main navigation'}>
+      {nav.map((l) => <a href={l.href} aria-current={l.href === here ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="nav-right">
+      <a href={sw.href} class="lang" hreflang={sw.label.toLowerCase()} aria-label={fr ? 'English version' : 'Version française'} data-no-curtain>{sw.label}</a>
+      <a href={localizePath('/devis', lang)} class="btn sm nav-cta">{fr ? 'Demander un devis' : 'Get a quote'}<i>↗</i></a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label={fr ? 'Ouvrir le menu' : 'Open menu'}><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="wrap menu-in">
+    <div>
+      <p class="eyebrow">{fr ? 'Les huit filiales' : 'The eight subsidiaries'}</p>
+      <nav class="menu-subs" aria-label={fr ? 'Filiales' : 'Subsidiaries'}>
+        {subsidiaries.map((s) => (
+          <a href={localizePath(`/filiales/${s.slug}`, lang)} style={`--sub:${universe[s.slug].accent}`}><span>{universe[s.slug].n}</span>{tf(s.sector, lang)}</a>
+        ))}
+      </nav>
+    </div>
+    <div class="menu-side">
+      <p class="eyebrow">Octogone</p>
+      <a href={localizePath('/', lang)}>{fr ? 'Accueil' : 'Home'}</a>
+      {nav.filter((l) => !l.href.includes('#')).map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href={localizePath('/devis', lang)}>{fr ? 'Demander un devis' : 'Get a quote'}</a>
+      <a href={sw.href} data-no-curtain>{fr ? 'English version' : 'Version française'}</a>
+      <p class="lead" style="margin-top:2rem;font-size:.95rem">Cocody, Abidjan · Côte d’Ivoire<br /><a href="mailto:octogone.techs@gmail.com">octogone.techs@gmail.com</a><br /><a href="https://wa.me/2250748733365">+225 07 48 73 33 65</a></p>
+    </div>
+  </div>
+</div>

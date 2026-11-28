@@ -1,0 +1,78 @@
+---
+import LivePreview from '../components/react/LivePreview.tsx';
+import RealCard from '../components/RealCard.astro';
+import { realisations, type Realisation } from '../data/realisations';
+import type { Project } from '../data/types';
+import { subsidiaries } from '../data/subsidiaries';
+import { universe } from '../data/universe';
+import { projectsBySubsidiary } from '../data/projects';
+import { asset, localizePath, tf } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { real?: Realisation; draft?: Project; lang: Lang }
+const { real, draft, lang } = Astro.props;
+const fr = lang === 'fr';
+const L = (p: string) => localizePath(p, lang);
+let others: Realisation[] = [];
+if (real) { const i = realisations.findIndex((r) => r.slug === real.slug); others = [1, 2, 3].map((k) => realisations[(i + k) % realisations.length]); }
+const parent = draft ? subsidiaries.find((s) => s.slug === draft.subsidiarySlug) : undefined;
+const siblings = draft ? projectsBySubsidiary(draft.subsidiarySlug).filter((p) => p.slug !== draft.slug) : [];
+---
+{real && (
+  <>
+    <section class="wrap proj-hero" style="--accent:#6C8CFF">
+      <nav class="crumbs"><a href={L('/')}>Octogone</a><span>/</span><a href={L('/realisations')}>{fr ? 'Réalisations' : 'Work'}</a><span>/</span><span aria-current="page">{real.title}</span></nav>
+      <span class="eyebrow">{tf(real.category, lang)}</span>
+      <h1 class="h-display" style="font-size:clamp(2.6rem,7.5vw,7.2rem)">{real.title}</h1>
+      <p class="lead">{tf(real.summary, lang)}</p>
+      {real.award && <p class="real-award" style="font-size:.95rem">★ {tf(real.award, lang)}</p>}
+    </section>
+    <section class="wrap" style="--accent:#6C8CFF"><LivePreview client:visible title={real.title} url={real.url} live={real.live} image={asset(real.image)} mobileImage={real.mobileImage ? asset(real.mobileImage) : undefined} lang={lang} /></section>
+    <section class="section" style="--accent:#6C8CFF">
+      <div class="wrap proj-grid">
+        <div>
+          <span class="eyebrow">{fr ? 'Le projet' : 'The project'}</span>
+          <p class="rv" style="margin-top:1.4rem;font-size:1.15rem;color:var(--text)">{tf(real.description, lang)}</p>
+          {real.stats && <div class="figures" style="margin-top:2rem">{real.stats.map((s) => <div class="figure rv"><b>{s.value}</b><span>{tf(s.label, lang)}</span></div>)}</div>}
+        </div>
+        <dl class="kv">
+          <div><dt>{fr ? 'Filiale' : 'Subsidiary'}</dt><dd><a class="link" href={L('/filiales/technologies')}>Octogone Technologies</a></dd></div>
+          <div><dt>{fr ? 'Technologies' : 'Stack'}</dt><dd>{real.tags.map((t) => <span class="chip">{t}</span>)}</dd></div>
+          {real.url && <div><dt>{real.repo ? (fr ? 'Dépôt' : 'Repository') : (fr ? 'En ligne' : 'Live')}</dt><dd><a class="link" href={real.url} target="_blank" rel="noopener noreferrer">{new URL(real.url).hostname}{new URL(real.url).pathname.length > 1 ? new URL(real.url).pathname : ''} ↗</a></dd></div>}
+          <div><dt>{fr ? 'Un projet similaire ?' : 'Something similar?'}</dt><dd><a class="btn sm" href={`${L('/devis')}?filiale=technologies`}>{fr ? 'Demander un devis' : 'Get a quote'}<i>↗</i></a></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0;--accent:#6C8CFF">
+      <div class="wrap">
+        <div class="section-head split"><h2 class="h-lg">{fr ? 'D’autres réalisations' : 'More work'}</h2><div><a class="btn ghost" href={L('/realisations')}>{fr ? 'Toutes les réalisations' : 'All work'}<i>↗</i></a></div></div>
+        <div class="reals">{others.map((r, i) => <RealCard r={r} lang={lang} d={i * 0.08} />)}</div>
+      </div>
+    </section>
+  </>
+)}
+{draft && parent && (
+  <>
+    <section class="wrap proj-hero" style={`--accent:${universe[parent.slug].accent}`}>
+      <nav class="crumbs"><a href={L('/')}>Octogone</a><span>/</span><a href={L(`/filiales/${parent.slug}`)}>{tf(parent.sector, lang)}</a><span>/</span><span aria-current="page">{draft.title}</span></nav>
+      <span class="eyebrow">{tf(draft.category, lang)}</span>
+      <h1 class="h-xl">{draft.title}</h1>
+      <p class="lead">{tf(draft.summary, lang)}</p>
+      <span class="badge-demo" style="justify-self:start">{fr ? 'Exemple illustratif, à valider' : 'Illustrative example, to be validated'}</span>
+    </section>
+    <section class="section" style={`padding-top:0;--accent:${universe[parent.slug].accent}`}>
+      <div class="wrap proj-grid">
+        <div>
+          <img src={asset(draft.image)} alt={`${parent.name}, ${fr ? 'visuel d’illustration' : 'illustrative visual'}`} style="border-radius:var(--radius);border:1px solid var(--line);margin-bottom:2rem" loading="lazy" />
+          {draft.description.map((p) => <p>{tf(p, lang)}</p>)}
+        </div>
+        <dl class="kv">
+          <div><dt>{fr ? 'Filiale' : 'Subsidiary'}</dt><dd><a class="link" href={L(`/filiales/${parent.slug}`)}>{parent.name}</a></dd></div>
+          <div><dt>{fr ? 'Périmètre' : 'Scope'}</dt><dd>{draft.stack.map((t) => <span class="chip">{t}</span>)}</dd></div>
+          {draft.year && <div><dt>{fr ? 'Année' : 'Year'}</dt><dd>{draft.year}</dd></div>}
+          <div><dt>{fr ? 'Un besoin proche ?' : 'A similar need?'}</dt><dd><a class="btn sm acc" href={`${L('/devis')}?filiale=${parent.slug}`}>{fr ? 'Demander un devis' : 'Get a quote'}<i>↗</i></a></dd></div>
+        </dl>
+      </div>
+      {siblings.length > 0 && <div class="wrap" style="margin-top:4rem"><div class="cases">{siblings.map((c) => <a href={L(`/projets/${c.slug}`)} class="case"><div class="top"><small>{tf(c.category, lang)}</small><span class="badge-demo">{fr ? 'Illustratif' : 'Illustrative'}</span></div><h3>{c.title}</h3><p>{tf(c.summary, lang)}</p></a>)}</div></div>}
+    </section>
+  </>
+)}

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LegalContent from '../sections/LegalContent.astro';
+import Legal from '../views/Legal.astro';
 import { legalPages } from '../data/legal';
 const page = legalPages['cgu']['fr'];
 ---
-<BaseLayout title={`${page.title}, Octogone`} description={page.intro}><LegalContent slug="cgu" lang="fr" /></BaseLayout>
+<BaseLayout title={`${page.title}, Octogone`} description={page.intro}><Legal slug="cgu" lang='fr' /></BaseLayout>

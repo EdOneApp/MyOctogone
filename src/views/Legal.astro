@@ -1,0 +1,23 @@
+---
+import { legalPages, type LegalSlug } from '../data/legal';
+import type { Lang } from '../i18n/ui';
+interface Props { slug: LegalSlug; lang: Lang }
+const { slug, lang } = Astro.props;
+const page = legalPages[slug][lang];
+const fr = lang === 'fr';
+---
+<section class="wrap page-hero">
+  <span class="eyebrow">{fr ? 'Informations légales' : 'Legal information'}</span>
+  <h1 class="h-xl">{page.title}</h1>
+  <p class="lead">{page.intro}</p>
+  <p class="note">{fr ? 'Dernière mise à jour : 28 novembre 2026' : 'Last updated: 28 November 2026'}</p>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap prose-grid">
+    <aside><p class="eyebrow">{fr ? 'Sur cette page' : 'On this page'}</p>{page.sections.map((s, i) => <a href={`#article-${i + 1}`}><span>{String(i + 1).padStart(2, '0')}</span>{s.title}</a>)}</aside>
+    <article>
+      {page.sections.map((s, i) => <section id={`article-${i + 1}`}><span class="n">{String(i + 1).padStart(2, '0')}</span><h2>{s.title}</h2><p>{s.body}</p></section>)}
+      {slug === 'confidentialite' && <section><h2>{fr ? 'Ressources et prestataires' : 'Resources and providers'}</h2><p><a class="link" href="https://www.autoritedeprotection.ci/faqdcp/" target="_blank" rel="noopener noreferrer">ARTCI ↗</a> · <a class="link" href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a> · <a class="link" href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer">Cal.com ↗</a> · <a class="link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a class="link" href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener noreferrer">Google Fonts ↗</a></p><p style="margin-top:1rem">{fr ? 'La vue intégrée des réalisations charge les sites présentés dans un cadre ; ces sites peuvent appliquer leurs propres règles.' : 'The live view of projects loads showcased sites in a frame; those sites may apply their own policies.'}</p></section>}
+    </article>
+  </div>
+</section>

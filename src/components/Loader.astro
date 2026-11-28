@@ -1,0 +1,53 @@
+---
+import LoaderScene from './three/LoaderScene.tsx';
+import { getLangFromUrl, tf } from '../i18n/utils';
+import { subsidiaries } from '../data/subsidiaries';
+const lang = getLangFromUrl(Astro.url);
+const fr = lang === 'fr';
+---
+<div class="loader" id="loader" role="status" aria-label={fr ? 'Chargement du site Octogone' : 'Loading the Octogone website'}>
+  <div class="loader-canvas"><LoaderScene client:only="react" /></div>
+  <span class="loader-tag">Octogone · Abidjan</span>
+  <button class="loader-skip" id="loader-skip" type="button">{fr ? 'Passer' : 'Skip'} →</button>
+  <p class="loader-word" aria-hidden="true">OCTO<b>GONE</b><small>La Boîte à Génies.</small></p>
+  <div class="loader-ui">
+    <div class="loader-count"><span id="loader-n">0</span><small>/8</small></div>
+    <div class="loader-subs" id="loader-subs">{subsidiaries.map((s) => <span>{tf(s.sector, lang).split(' ')[0]}</span>)}</div>
+  </div>
+</div>
+<script is:inline>
+(() => {
+  const el = document.getElementById('loader');
+  if (!el) return;
+  const seen = (() => { try { return sessionStorage.getItem('octo-intro') === '1'; } catch { return false; } })();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (seen) { el.remove(); return; }
+  document.body.classList.add('is-locked');
+  const n = document.getElementById('loader-n');
+  const subs = [...document.querySelectorAll('#loader-subs span')];
+  const total = reduce ? 1200 : 3100;
+  const t0 = performance.now();
+  let finished = false;
+  const finish = () => {
+    if (finished) return; finished = true;
+    try { sessionStorage.setItem('octo-intro', '1'); } catch {}
+    el.classList.add('done');
+    document.body.classList.remove('is-locked');
+    window.dispatchEvent(new Event('octo:intro-done'));
+    setTimeout(() => el.remove(), 1200);
+  };
+  const tick = (now) => {
+    const k = Math.min(1, (now - t0) / (total * 0.85));
+    const c = Math.floor(k * 8);
+    if (n) n.textContent = String(c);
+    subs.forEach((s, i) => s.classList.toggle('on', i < c));
+    if (now - t0 > total * 0.88) el.classList.add('named');
+    if (now - t0 < total + 900) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  const ready = new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
+  Promise.all([ready, new Promise((r) => setTimeout(r, total + 700))]).then(finish);
+  setTimeout(finish, 9000);
+  document.getElementById('loader-skip')?.addEventListener('click', finish);
+})();
+</script>

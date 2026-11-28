@@ -7,7 +7,8 @@ Transport, Formation et Sécurité.
 ## Stack
 
 - **[Astro 5](https://astro.build)** , sortie 100 % statique
-- **React (îlots)** + **[Motion](https://motion.dev)** (Framer Motion) pour les animations
+- **React 19 (îlots)** + **Three.js / React Three Fiber** : loader 3D, octogone d’accueil et une scène 3D par filiale (`src/components/three/scenes/`)
+- **Lenis** pour le défilement fluide, rideau de transition entre les pages
 - **Tailwind CSS v4** (`@tailwindcss/vite`)
 - **i18n** natif Astro , français (`/`) et anglais (`/en/`)
 - Déploiement **GitHub Pages** via GitHub Actions (`withastro/action`)
@@ -29,7 +30,10 @@ Le contenu vit dans `src/data/` :
 | Fichier | Rôle |
 |---|---|
 | `subsidiaries.ts` | Les 8 filiales (champs bilingues `{ fr, en }`) |
-| `projects.ts` | Réalisations. `status: 'verified'` = projets réels livrés (Technologie) ; `status: 'draft'` = contenu **illustratif à valider** pour les 7 autres filiales |
+| `realisations.ts` | Les réalisations du pôle tech (reprises du portfolio guedegbe.com), captures dans `public/images/realisations/`, `live: true` = vue intégrée du site |
+| `projects.ts` | Exemples **illustratifs à valider** pour les 7 autres filiales (`sectorProjects`) |
+| `universe.ts` | Couleur, scène 3D, accroche et méthode de chaque filiale |
+| `tech.ts` | Services, formules d’accompagnement et questions de l’assistant de devis (`/devis`) |
 | `partners.ts` | Logos partenaires |
 | `stats.ts` | Chiffres clés animés |
 

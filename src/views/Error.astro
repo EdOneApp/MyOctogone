@@ -1,0 +1,19 @@
+---
+import { errorPages, type ErrorCode } from '../data/errors';
+import { localizePath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { code: ErrorCode; lang: Lang }
+const { code, lang } = Astro.props;
+const fr = lang === 'fr';
+const d = errorPages[code];
+const label = code === 'maintenance' ? 'PAUSE' : code === 'hors-ligne' ? 'OFF' : code;
+---
+<section class="wrap error-stage">
+  <div style="display:grid;gap:1.4rem">
+    <p class="error-code" aria-hidden="true">{label}</p>
+    <span class="eyebrow">{fr ? 'On garde le lien' : 'Let’s stay connected'}</span>
+    <h1 class="h-xl">{d[fr ? 0 : 2]}</h1>
+    <p class="lead">{d[fr ? 1 : 3]}</p>
+    <div class="hero-actions"><a href={localizePath('/', lang)} class="btn">{fr ? 'Retour à l’accueil' : 'Back to home'}<i>↗</i></a><a href={localizePath('/realisations', lang)} class="btn ghost">{fr ? 'Nos réalisations' : 'Our work'}<i>↗</i></a></div>
+  </div>
+</section>

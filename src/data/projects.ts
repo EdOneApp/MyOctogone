@@ -1296,7 +1296,6 @@ export const projects: Project[] = [
     "url": "https://ivolt.myoctogone.com/"
   }
 ];
-export const projectBySlug = (slug: string): Project | undefined => projects.find(p => p.slug === slug);
-export const projectsBySubsidiary = (slug: string): Project[] => projects.filter(p => p.subsidiarySlug === slug);
-export const featuredSlugs = ["spaghetti-dabidjan","bantoo","fne-ivoire","xofa","wave-business-api-sdk","pandatree","edone","allocar","sportif-africa","voltara","ivolt","os-iris","sentinelle-rh","momofund","timestrackers","ma-resie","traceagrichain"];
-export const featuredProjects = (): Project[] => featuredSlugs.map(projectBySlug).filter((p): p is Project => Boolean(p));
+/** Exemples illustratifs des sept filiales hors technologie (contenu à valider par le groupe). */
+export const sectorProjects: Project[] = projects.filter((p) => p.subsidiarySlug !== 'technologies');
+export const projectsBySubsidiary = (slug: string): Project[] => sectorProjects.filter((p) => p.subsidiarySlug === slug);

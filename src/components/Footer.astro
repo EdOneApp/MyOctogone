@@ -1,96 +1,57 @@
 ---
-import { getLangFromUrl, useTranslations, localizePath, tf, asset } from '../i18n/utils';
+import Logo from './Logo.astro';
+import { getLangFromUrl, localizePath, tf } from '../i18n/utils';
 import { subsidiaries } from '../data/subsidiaries';
-import { getNav } from '../i18n/nav';
-
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const nav = getNav(lang);
-const year = new Date().getFullYear();
-const email = 'octogone.techs@gmail.com';
+const fr = lang === 'fr';
+const L = (p: string) => localizePath(p, lang);
 ---
-
-<footer id="site-footer" class="border-t border-[var(--color-line-cool)] bg-[var(--color-cream)]">
-  <div class="container-page grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:py-20">
-    <div>
-      <img
-        src={asset('assets/logo-lockup.png')}
-        alt="Octogone, La Boîte à Génies"
-        width="180"
-        height="120"
-        class="footer-logo"
-      />
-      <p class="mt-5 max-w-xs text-sm leading-relaxed text-[var(--color-body)]">
-        {t('footer.tagline')}
-      </p>
-      <a
-        href={`mailto:${email}`}
-        class="mt-4 inline-block text-sm font-medium text-[var(--color-navy)] underline-offset-2 hover:text-[var(--color-amber-600)] hover:underline"
-      >
-        {email}
-      </a>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href={L('/')} class="brand" aria-label="Octogone"><Logo /><span class="brand-word">OCTO<b>GONE</b></span></a>
+        <p class="lead" style="margin-top:1.2rem;font-size:.95rem">{fr ? 'La Boîte à Génies. Holding multisectorielle ivoirienne : huit filiales, une même exigence d’exécution.' : 'La Boîte à Génies. Ivorian multi-sector holding: eight subsidiaries, one standard of execution.'}</p>
+        <div style="margin-top:1.6rem;display:flex;gap:.6rem;flex-wrap:wrap">
+          <a href={L('/devis')} class="btn sm">{fr ? 'Demander un devis' : 'Get a quote'}<i>↗</i></a>
+          <a href="https://wa.me/2250748733365" class="btn sm ghost" target="_blank" rel="noopener noreferrer">WhatsApp<i>↗</i></a>
+        </div>
+      </div>
+      <div>
+        <h4>{fr ? 'Filiales' : 'Subsidiaries'}</h4>
+        <ul>{subsidiaries.map((s) => <li><a href={L(`/filiales/${s.slug}`)}>{tf(s.sector, lang)}</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>{fr ? 'Pôle tech' : 'Tech division'}</h4>
+        <ul>
+          <li><a href={L('/realisations')}>{fr ? 'Réalisations' : 'Work'}</a></li>
+          <li><a href={`${L('/filiales/technologies')}#services`}>Services</a></li>
+          <li><a href={`${L('/filiales/technologies')}#accompagnement`}>{fr ? 'Accompagnement' : 'Support'}</a></li>
+          <li><a href={L('/devis')}>{fr ? 'Demande de devis' : 'Quote request'}</a></li>
+          <li><a href={L('/projets/guedegbe-portfolio')}>{fr ? 'Portfolio du lead dev' : 'Lead dev portfolio'}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:octogone.techs@gmail.com">octogone.techs@gmail.com</a></li>
+          <li><a href="https://wa.me/2250748733365" target="_blank" rel="noopener noreferrer">+225 07 48 73 33 65</a></li>
+          <li><a href={`${L('/contact')}#rendez-vous`}>{fr ? 'Prendre rendez-vous' : 'Book a call'}</a></li>
+          <li><span style="color:var(--faint);font-size:.9rem">Cocody, Abidjan · Côte d’Ivoire</span></li>
+        </ul>
+      </div>
     </div>
-
-    <div>
-      <h2 class="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-muted)]">
-        {t('footer.nav')}
-      </h2>
-      <ul class="mt-4 space-y-2.5">
-        {
-          nav.map((l) => (
-            <li>
-              <a
-                href={l.href}
-                class="text-sm text-[var(--color-body)] transition-colors hover:text-[var(--color-navy)]"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <div>
-      <h2 class="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-muted)]">
-        {t('label.subsidiaries')}
-      </h2>
-      <ul class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-1">
-        {
-          subsidiaries.map((s) => (
-            <li>
-              <a
-                href={localizePath(`/filiales/${s.slug}`, lang)}
-                class="text-sm text-[var(--color-body)] transition-colors hover:text-[var(--color-navy)]"
-              >
-                {tf(s.sector, lang)}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    <p class="footer-word" aria-hidden="true">OCTO<b>GONE</b></p>
   </div>
-
-  <div class="container-page footer-signature-wrap">
-    <div class="footer-signature-heading"><span class="eyebrow">{lang === 'fr' ? 'LA BOÎTE À GÉNIES' : 'A HOME FOR INGENUITY'}</span><a href="https://wa.me/2250748733365?text=Bonjour%20Octogone%2C%20je%20souhaite%20discuter%20de%20mon%20projet." target="_blank" rel="noopener noreferrer">{lang === 'fr' ? 'Une idée ? Parlons-en.' : 'An idea? Let’s talk.'} ↗</a></div>
-    <div class="footer-signature" aria-label="Octogone Technologie">
-      <img class="signature-animated" src={asset('images/octogone-signature.gif')} alt="" aria-hidden="true" width="1000" height="170" loading="lazy" />
-      <img class="signature-still" src={asset('images/octogone-signature-static.png')} alt="" aria-hidden="true" width="1000" height="170" loading="lazy" />
-    </div>
-    <div class="footer-sea" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 V80 H0Z"/><path d="M0 48 Q180 80 360 48 T720 48 T1080 48 T1440 48 V80 H0Z"/></svg></div>
-  </div>
-  <div class="border-t border-[var(--color-line-cool)]">
-    <div
-      class="container-page flex flex-col items-center justify-between gap-3 py-6 text-xs text-[var(--color-muted)] sm:flex-row"
-    >
-      <nav class="footer-legal" aria-label={lang === 'fr' ? 'Informations légales' : 'Legal information'}>
-        <a href={localizePath('/mentions-legales',lang)}>{lang === 'fr' ? 'Mentions légales' : 'Legal notice'}</a>
-        <a href={localizePath('/confidentialite',lang)}>{lang === 'fr' ? 'Confidentialité' : 'Privacy'}</a>
-        <a href={localizePath('/cgu',lang)}>{lang === 'fr' ? 'CGU' : 'Terms of use'}</a>
-      </nav>
-      <p>© {year} Octogone. {t('footer.rights')}</p>
-      <p>{t('footer.madeIn')}, Abidjan, Côte d’Ivoire 🇨🇮</p>
-    </div>
+  <div class="wrap footer-bottom">
+    <span>© {new Date().getFullYear()} Octogone. {fr ? 'Tous droits réservés. Conçu à Abidjan.' : 'All rights reserved. Built in Abidjan.'}</span>
+    <nav aria-label={fr ? 'Informations légales' : 'Legal'}>
+      <a href={L('/mentions-legales')}>{fr ? 'Mentions légales' : 'Legal notice'}</a>
+      <a href={L('/confidentialite')}>{fr ? 'Confidentialité' : 'Privacy'}</a>
+      <a href={L('/cgu')}>{fr ? 'CGU' : 'Terms'}</a>
+    </nav>
   </div>
 </footer>
+<a class="wa" href="https://wa.me/2250748733365" target="_blank" rel="noopener noreferrer" aria-label={fr ? 'Écrire sur WhatsApp' : 'Message us on WhatsApp'}>
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4ZM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+</a>

@@ -1,0 +1,52 @@
+---
+import ContactForm from '../components/react/ContactForm.tsx';
+import { subsidiaries } from '../data/subsidiaries';
+import { localizePath, tf } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const subjects = [fr ? 'Renseignement général' : 'General enquiry', ...subsidiaries.map((s) => `${s.name} · ${tf(s.sector, lang)}`)];
+const calLink = 'jean-marie-daniel-vianney-guedegbe-qfjxgu/30min';
+---
+<section class="wrap page-hero">
+  <span class="eyebrow">Contact</span>
+  <h1 class="h-display" style="font-size:clamp(2.6rem,7vw,6.6rem)">{fr ? <>Parlons de<br /><b>votre projet.</b></> : <>Let’s talk about<br /><b>your project.</b></>}</h1>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="lead">{fr ? 'Écrivez-nous sur WhatsApp, demandez un devis guidé ou réservez un créneau de 30 minutes. La filiale concernée vous répond sous 48 heures ouvrées.' : 'Message us on WhatsApp, request a guided quote or book a 30-minute slot. The relevant subsidiary replies within 48 business hours.'}</p>
+      <div class="contact-lines">
+        <div><small>WhatsApp</small><a href="https://wa.me/2250748733365" target="_blank" rel="noopener noreferrer">+225 07 48 73 33 65</a></div>
+        <div><small>E-mail</small><a href="mailto:octogone.techs@gmail.com">octogone.techs@gmail.com</a></div>
+        <div><small>{fr ? 'Adresse' : 'Address'}</small><p>Cocody, Abidjan · Côte d’Ivoire</p></div>
+        <div><small>{fr ? 'Devis' : 'Quote'}</small><a href={localizePath('/devis', lang)}>{fr ? 'Assistant de devis en 4 étapes →' : '4-step quote wizard →'}</a></div>
+      </div>
+    </div>
+    <ContactForm client:visible lang={lang} subjects={subjects} privacyHref={localizePath('/confidentialite', lang)} />
+  </div>
+</section>
+<section class="section" id="rendez-vous" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head split"><div><span class="eyebrow">{fr ? 'Rendez-vous' : 'Appointment'}</span><h2 class="h-lg" style="margin-top:1rem">{fr ? 'Un échange de 30 minutes.' : 'A 30-minute conversation.'}</h2></div><p class="lead">{fr ? 'Choisissez un créneau. La réservation est gérée par Cal.com, qui affiche le fuseau horaire et confirme par e-mail.' : 'Pick a slot. Booking is handled by Cal.com, which shows the time zone and confirms by email.'}</p></div>
+    <div class="cal-shell"><div id="octogone-cal" data-cal-link={calLink} data-cal-locale={lang}></div></div>
+    <p class="note">{fr ? 'Le calendrier ne s’affiche pas ?' : 'Calendar not showing?'} <a class="link" href={`https://cal.com/${calLink}`} target="_blank" rel="noopener noreferrer">{fr ? 'Ouvrir sur Cal.com' : 'Open on Cal.com'} ↗</a></p>
+  </div>
+</section>
+<script is:inline>
+(() => {
+  const el = document.getElementById('octogone-cal');
+  if (!el) return;
+  const boot = () => {
+    if (el.dataset.ready) return; el.dataset.ready = '1';
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; const s = d.createElement('script'); s.src = A; s.async = true; d.head.appendChild(s); cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const ns = ar[1]; api.q = api.q || []; if (typeof ns === 'string') { cal.ns[ns] = cal.ns[ns] || api; p(cal.ns[ns], ar); p(cal, ['initNamespace', ns]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    window.Cal('init', 'octo', { origin: 'https://cal.com' });
+    const cal = window.Cal.ns.octo;
+    cal('inline', { elementOrSelector: '#octogone-cal', calLink: el.dataset.calLink, config: { layout: 'month_view', theme: 'dark', locale: el.dataset.calLocale } });
+    cal('ui', { theme: 'dark', cssVarsPerTheme: { dark: { 'cal-brand': '#FBB040' } }, layout: 'month_view' });
+  };
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { boot(); io.disconnect(); } }, { rootMargin: '400px' });
+  io.observe(el);
+})();
+</script>

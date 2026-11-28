@@ -1,12 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import AboutContent from '../../sections/AboutContent.astro';
+import About from '../../views/About.astro';
 import { useTranslations } from '../../i18n/utils';
-
-const lang = 'en' as const;
-const t = useTranslations(lang);
+const t = useTranslations('en');
 ---
-
-<BaseLayout title={t('meta.about.title')} description={t('meta.about.desc')}>
-  <AboutContent lang={lang} />
-</BaseLayout>
+<BaseLayout title={t('meta.about.title')} description={t('meta.about.desc')}><About lang='en' /></BaseLayout>

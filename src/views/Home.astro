@@ -1,0 +1,110 @@
+---
+import HomeScene from '../components/three/HomeScene.tsx';
+import OctIcon from '../components/OctIcon.astro';
+import RealCard from '../components/RealCard.astro';
+import { subsidiaries } from '../data/subsidiaries';
+import { universe } from '../data/universe';
+import { realisations } from '../data/realisations';
+import { partners } from '../data/partners';
+import { groupStats } from '../data/stats';
+import { asset, localizePath, tf } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const L = (p: string) => localizePath(p, lang);
+const subs = subsidiaries.map((s) => ({ slug: s.slug, href: L(`/filiales/${s.slug}`), name: s.name, sector: tf(s.sector, lang), accent: universe[s.slug].accent, n: universe[s.slug].n }));
+const feat = realisations.filter((r) => r.featured).slice(0, 6);
+const stats = groupStats.map((s, i) => (i === 1 ? { ...s, value: Math.max(s.value, 40) } : s));
+const approach = fr
+  ? [['Écouter', 'Un premier échange pour comprendre le terrain, les contraintes et l’ambition.'], ['Structurer', 'La bonne filiale, ou plusieurs, autour d’un plan écrit et chiffré.'], ['Exécuter', 'Des équipes dédiées, des points d’étape réguliers, des résultats mesurés.'], ['Durer', 'Maintenance, formation et accompagnement après la livraison.']]
+  : [['Listen', 'A first conversation to understand the ground, the constraints and the ambition.'], ['Structure', 'The right subsidiary, or several, around a written, costed plan.'], ['Execute', 'Dedicated teams, regular checkpoints, measured results.'], ['Last', 'Maintenance, training and support after delivery.']];
+---
+<section class="hero" aria-label={fr ? 'Octogone, huit expertises' : 'Octogone, eight expertises'}>
+  <div class="hero-canvas"><HomeScene client:only="react" subs={subs} hint={fr ? 'Survolez un octogone, cliquez pour entrer dans la filiale.' : 'Hover an octagon, click to enter the subsidiary.'} /></div>
+  <div class="hero-fade"></div>
+  <div class="wrap hero-body">
+    <span class="eyebrow">{fr ? 'Holding multisectorielle · Abidjan' : 'Multi-sector holding · Abidjan'}</span>
+    <h1 class="h-display">{fr ? <>Un groupe,<br /><b>huit génies.</b></> : <>One group,<br /><b>eight geniuses.</b></>}</h1>
+    <div class="hero-meta">
+      <p class="lead">{fr ? 'Technologie, BTP, logistique, finance, agro-alimentaire, transport, formation et sécurité : Octogone conçoit, construit et opère des solutions à fort impact en Côte d’Ivoire.' : 'Technology, construction, logistics, finance, agri-food, transport, training and security: Octogone designs, builds and runs high-impact solutions in Côte d’Ivoire.'}</p>
+      <div class="hero-actions">
+        <a href="#filiales" class="btn">{fr ? 'Explorer les filiales' : 'Explore subsidiaries'}<i>↓</i></a>
+        <a href={L('/devis')} class="btn ghost">{fr ? 'Demander un devis' : 'Get a quote'}<i>↗</i></a>
+      </div>
+    </div>
+    <div class="hero-meta"><span class="scroll-hint"><i></i>{fr ? 'Défiler' : 'Scroll'}</span><span class="caption-3d">{fr ? 'Le monogramme Octogone et ses huit filiales en orbite.' : 'The Octogone monogram and its eight subsidiaries in orbit.'}</span></div>
+  </div>
+</section>
+
+<div class="marquee big-marquee" aria-hidden="true" style="padding-block:2rem">
+  <div class="marquee-track">
+    {[0, 1].map(() => subsidiaries.map((s, i) => <span class={i % 3 === 0 ? 'f' : i % 3 === 1 ? '' : 'a'}>{tf(s.sector, lang).split(' ')[0]} ✦</span>))}
+  </div>
+</div>
+
+<section class="stats" aria-label={fr ? 'Chiffres clés du groupe' : 'Group key figures'}>
+  {stats.map((s) => <div class="stat rv"><b><span data-count={s.value}>{s.value}</span><em>{s.suffix ?? ''}</em></b><span>{tf(s.label, lang)}</span></div>)}
+</section>
+
+<section class="section" id="filiales">
+  <div class="wrap">
+    <div class="section-head split">
+      <div><span class="eyebrow">{fr ? 'Les filiales' : 'The subsidiaries'}</span><h2 class="h-xl rv" style="margin-top:1rem">{fr ? <>Huit univers,<br /><b>une exigence.</b></> : <>Eight worlds,<br /><b>one standard.</b></>}</h2></div>
+      <p class="lead rv">{fr ? 'Chaque filiale a ses équipes, ses méthodes et désormais sa propre scène 3D. Entrez dans celle qui vous concerne.' : 'Each subsidiary has its own teams, its own methods and now its own 3D scene. Step into the one that matters to you.'}</p>
+    </div>
+    <div class="subs-grid">
+      {subsidiaries.map((s, i) => (
+        <a href={L(`/filiales/${s.slug}`)} class="sub-card rv" style={`--sub:${universe[s.slug].accent};--d:${(i % 4) * 0.07}s`}>
+          <div>
+            <OctIcon class="oct" n={universe[s.slug].n} />
+            <h3 style="margin-top:1.4rem">{tf(s.sector, lang)}</h3>
+            <p>{tf(s.tagline, lang)}</p>
+          </div>
+          <span class="go">{s.name}<i>↗</i></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">{fr ? 'Le constat' : 'Our conviction'}</span>
+    <p class="manifesto" data-words style="margin-top:1.6rem">{fr ? 'L’impact durable naît d’une exécution rigoureuse, ancrée dans le terrain ivoirien. Octogone réunit huit métiers sous une même holding pour que nos clients trouvent, au même endroit, la technologie, les infrastructures et les services qui font avancer leurs projets.' : 'Lasting impact comes from rigorous execution, rooted in Ivorian reality. Octogone brings eight trades under one holding so our clients find, in one place, the technology, infrastructure and services that move their projects forward.'}</p>
+  </div>
+</section>
+
+<section class="section" style="--accent:#6C8CFF">
+  <div class="wrap">
+    <div class="section-head split">
+      <div><span class="eyebrow">{fr ? 'Pôle tech · Octogone Technologies' : 'Tech · Octogone Technologies'}</span><h2 class="h-xl rv" style="margin-top:1rem">{fr ? <>Des sites et des apps<br /><b>déjà en ligne.</b></> : <>Sites and apps<br /><b>already live.</b></>}</h2></div>
+      <div class="rv" style="display:grid;gap:1.2rem">
+        <p class="lead">{fr ? `${realisations.length} réalisations, dont des expériences 3D immersives, des boutiques en ligne, des ERP et des produits fintech. Chaque site s’ouvre en vue intégrée, sans quitter MyOctogone.` : `${realisations.length} projects, including immersive 3D experiences, online stores, ERPs and fintech products. Each site opens in a live view without leaving MyOctogone.`}</p>
+        <div class="hero-actions"><a href={L('/realisations')} class="btn acc">{fr ? 'Toutes les réalisations' : 'All work'}<i>↗</i></a><a href={L('/filiales/technologies')} class="btn ghost">{fr ? 'Le pôle tech' : 'Tech division'}<i>↗</i></a></div>
+      </div>
+    </div>
+    <div class="reals">{feat.map((r, i) => <RealCard r={r} lang={lang} d={(i % 3) * 0.08} />)}</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">{fr ? 'Notre démarche' : 'Our approach'}</span><h2 class="h-lg rv">{fr ? 'Une méthode commune aux huit filiales.' : 'One method shared by all eight subsidiaries.'}</h2></div>
+    <div class="process">{approach.map(([t, p], i) => <div class="step" style={`--d:${i * 0.15}s`}><span class="n">0{i + 1}</span><h3>{t}</h3><p>{p}</p></div>)}</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-label={fr ? 'Partenaires' : 'Partners'}>
+  <div class="wrap"><span class="eyebrow">{fr ? 'Ils nous font confiance' : 'Trusted by'}</span></div>
+  <div class="marquee" style="margin-top:2rem"><div class="marquee-track">{[0, 1].map(() => partners.map((p) => <span class="partner"><img src={asset(p.logo)} alt={p.name} loading="lazy" height="34" /></span>))}</div></div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band rv">
+      <div><span class="eyebrow">{fr ? 'Un projet ?' : 'A project?'}</span><h2 class="h-xl" style="margin-top:1rem">{fr ? <>Parlons-en,<br /><b>la bonne filiale répond.</b></> : <>Let’s talk,<br /><b>the right team answers.</b></>}</h2></div>
+      <div class="actions"><a href={L('/devis')} class="btn">{fr ? 'Demander un devis' : 'Get a quote'}<i>↗</i></a><a href={L('/contact')} class="btn ghost">{fr ? 'Prendre rendez-vous' : 'Book a call'}<i>↗</i></a></div>
+    </div>
+  </div>
+</section>
