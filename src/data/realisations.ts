@@ -165,6 +165,31 @@ export const realisations: Realisation[] = [
     featured: true,
   },
   {
+    slug: 'ynemstore',
+    title: 'Ynem Store',
+    category: { fr: 'Boutique Apple · e-commerce 3D immersif', en: 'Apple store · immersive 3D e-commerce' },
+    summary: {
+      fr: 'Produits Apple authentiques : loader 3D du logo, appareils qui se démontent au défilement et commande WhatsApp.',
+      en: 'Authentic Apple products: 3D logo loader, devices that come apart on scroll and WhatsApp ordering.',
+    },
+    description: {
+      fr: 'Site de Ynem Store, boutique de produits Apple authentiques au Marché Samsung de Treichville : « Connectez-vous à l’authenticité ». Logo redessiné en vectoriel, loader 3D où les pièces du logo s’emboîtent, bannières 3D et section « Anatomie d’un original » où iPhone, MacBook, Apple Watch et AirPods se démontent pièce par pièce au défilement. Catalogue de 25 produits avec recherche et filtres, fiches avec couleurs, stockages et visionneuse 3D éclatée, panier et commande envoyée sur WhatsApp avec numéro. Visuels produits rendus en 3D, vraies photos clients tirées de TikTok, pages reprise, Authentiques et contact. Responsive et déployé sur GitHub Pages en HTTPS.',
+      en: 'Ynem Store, an authentic Apple products shop in Treichville, Abidjan. Redrawn vector logo, 3D logo loader, 3D banners and an “Anatomy of an original” section where iPhone, MacBook, Watch and AirPods come apart on scroll. 25-product catalogue with search and filters, product pages with colours, storage and an exploded 3D viewer, cart and WhatsApp ordering.',
+    },
+    tags: ['Next.js', 'React Three Fiber', 'Commande WhatsApp', 'GSAP', 'Zustand'],
+    url: 'https://ynemstore.myoctogone.com/',
+    live: true,
+    image: img('ynemstore-web.webp'),
+    mobileImage: img('ynemstore-mobile.webp'),
+    stats: [
+      { value: '25', label: { fr: 'Produits Apple en 6 catégories', en: 'Apple products in 6 categories' } },
+      { value: '3D', label: { fr: 'Appareils démontés pièce par pièce', en: 'Devices taken apart piece by piece' } },
+      { value: 'WhatsApp', label: { fr: 'Commande avec numéro', en: 'Numbered WhatsApp orders' } },
+    ],
+    groups: ['immersif', 'commerce'],
+    featured: true,
+  },
+  {
     slug: 'dabaliexpress',
     title: 'Dabali Xpress',
     category: { fr: 'Restauration rapide · commande en ligne 3D', en: 'Fast food · 3D online ordering' },
